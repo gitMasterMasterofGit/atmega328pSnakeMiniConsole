@@ -94,10 +94,11 @@ To change the game speed, edit `FPS` in `main.c`.
 
 - If you're already holding the joystick when the start screen appears, the game starts at once with the same seed every time, so the apples follow the same sequence.
 - There is no score display.
+- The hardware setup is awful. I did not put the components together with the playability of Snake in mind. Also I think the breadboard is just cheap so the components don't connect that well. I usually need to physically push down on the screen to prevent the header pins from disconnecting from the breadboard. The joystick is also hanging off the breadboard so it leans and can disconnect if I push too hard on it.
 
 ## What I'd do differently
 
-If I were to do this project again, I’d configure the hardware in a way that makes the game comfortable to play and doesn’t require the user to physically push on components with exposed connections.
+If I were to do this project again or continue it, I’d configure the hardware in a way that makes the game comfortable to play and doesn’t require the user to physically push on components with exposed connections.
 
 I’d also want to have the console play multiple similar games with similar controls (Tron, Pong, Breakout, etc). Having more games would force me to do 2 things:
 
