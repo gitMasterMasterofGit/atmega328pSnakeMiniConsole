@@ -6,6 +6,8 @@ I built this to learn the basics of embedded C, so it uses no Arduino libraries.
 
 <img src="docs/console.jpg" width="450" alt="The console on a wooden table: an Arduino Uno wired to a breadboard with a joystick and a small TFT display showing a score of 000 on the green start screen">
 
+<img src="docs/demo.webp" width="450" alt="Animation of someone playing Snake with the joystick: the snake eats apples and grows, the game ends, and the start screen shows a score of 008 in blue">
+
 ## Hardware
 
 - Arduino Uno R3 (ATmega328P at 16 MHz)
