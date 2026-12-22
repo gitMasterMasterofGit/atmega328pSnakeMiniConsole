@@ -4,9 +4,7 @@ A tiny game console that plays Snake, built on an Arduino Uno R3 with a color TF
 
 I built this to learn the basics of embedded C, so it uses no Arduino libraries. The display driver, joystick input, and game logic are all written in C against the ATmega328P's registers.
 
-<!-- Add a photo or GIF of the console running here:
-![Snake running on the console](docs/demo.gif)
--->
+<img src="docs/console.jpg" width="450" alt="The console on a wooden table: an Arduino Uno wired to a breadboard with a joystick and a small TFT display showing the green start screen">
 
 ## Hardware
 
@@ -27,6 +25,8 @@ I built this to learn the basics of embedded C, so it uses no Arduino libraries.
 | Joystick | Horizontal axis | A3 | PC3 |
 
 Both parts also need power and ground. The code only writes to the display, so MISO can stay unconnected.
+
+> **Disclaimer:** Yes, the wiring sucks. I'm not a hardware guy and this is my first project, so go by the table and not the photo.
 
 ## Build and flash
 
