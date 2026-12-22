@@ -114,6 +114,31 @@ void drawVLine(uint8_t startY, uint8_t endY, uint8_t X, uint16_t color, uint8_t 
     CS_SETH;
 }
 
+// 3x5 digits: 3 bits per row, top row first, bit 14 = top-left pixel
+const uint16_t DIGITS[10] = {
+    0x7B6F, // 0: 111 101 101 101 111
+    0x2C97, // 1: 010 110 010 010 111
+    0x73E7, // 2: 111 001 111 100 111
+    0x73CF, // 3: 111 001 111 001 111
+    0x5BC9, // 4: 101 101 111 001 001
+    0x79CF, // 5: 111 100 111 001 111
+    0x79EF, // 6: 111 100 111 101 111
+    0x7249, // 7: 111 001 001 001 001
+    0x7BEF, // 8: 111 101 111 101 111
+    0x7BCF, // 9: 111 101 111 001 111
+};
+// MADCTL 0xC8 (MX+MY) rotates the panel 180 degrees relative to how it's viewed,
+// so the glyph is drawn rotated: bottom-right pixel first (bit 0 at row 0, col 0).
+void drawDigit(uint8_t digit, uint8_t x, uint8_t y, uint16_t color) {
+    for (uint8_t row = 0; row < 15; row++) {
+        for (uint8_t col = 0; col < 9; col++) {
+            uint8_t bit = (row / 3) * 3 + col / 3;
+            uint8_t on = (DIGITS[digit] >> bit) & 1;
+            drawPixel(x + col, y + row, on ? color : BLACK, 4);
+        }
+    }
+}
+
 void fillScreen(uint16_t color) {
     colAddrSet(0, 127);
     rowAddrSet(0, 159);

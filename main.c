@@ -65,6 +65,10 @@ void init_game(Snake* snake, Pos* cur, Pos* apple_pos, int* prev_input, int intp
     *wall_facing_count = 0;
 }
 
+int max(int a, int b) {
+    return (a > b) ? a : b; 
+}
+
 int main(void) {
     ST7735R_init();
     joystick_init();
@@ -74,12 +78,21 @@ int main(void) {
     Pos cur, apple_pos;
     Snake snake;
     Snake* S = &snake;
+    int max_score = 0;
+    snake.len = 1; // score 0 on first start screen
     init:
     // draw pattern before start
     for(int x = 0; x < 32; x+=2)
         for(int y = 1; y < 40; y+=2) {
             drawPixel(x, y, GREEN, 4);
-        } 
+        }
+    // score drawn in blue if it's a session record
+    int score = S->len - 1;
+    uint16_t score_color = (score > max_score) ? BLUE : WHITE;
+    max_score = max(max_score, score);
+    drawDigit(score / 100,       22, 12, score_color);
+    drawDigit((score / 10) % 10, 11, 12, score_color);
+    drawDigit(score % 10,         0, 12, score_color);
     uint16_t seed = 0;
     int input = get_dir_input();
     while (input == NONE) {
@@ -157,6 +170,7 @@ int main(void) {
                     clearScreen();
                     _delay_ms(250);
                 }
+                max_score = max(max_score, snake.len - 1);
                 break;
             }
             generate_apple(&apple_pos, &cur, S);

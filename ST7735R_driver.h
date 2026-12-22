@@ -53,6 +53,7 @@ void sendPixelColor(uint16_t color);
 void drawPixel(uint8_t x, uint8_t y, uint16_t color, uint8_t scale);
 void drawHLine(uint8_t startX, uint8_t endX, uint8_t Y, uint16_t color, uint8_t scale);
 void drawVLine(uint8_t startY, uint8_t endY, uint8_t X, uint16_t color, uint8_t scale);
+void drawDigit(uint8_t digit, uint8_t x, uint8_t y, uint16_t color);
 void clearScreen();
 void fillScreen(uint16_t color);
 void ST7735R_init(void);
