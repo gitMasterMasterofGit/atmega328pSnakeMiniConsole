@@ -1,6 +1,5 @@
 #include <avr/io.h>
 #include <util/delay.h>
-#include <time.h>
 #include "ST7735R_driver.h"
 #include "joystick_input.h"
 #include "snake.h"
@@ -170,8 +169,7 @@ int main(void) {
                     clearScreen();
                     _delay_ms(250);
                 }
-                max_score = max(max_score, snake.len - 1);
-                break;
+                goto init;            
             }
             generate_apple(&apple_pos, &cur, S);
         }
