@@ -95,6 +95,17 @@ To change the game speed, edit `FPS` in `main.c`.
 - If you're already holding the joystick when the start screen appears, the game starts at once with the same seed every time, so the apples follow the same sequence.
 - There is no score display.
 
+## What I'd do differently
+
+If I were to do this project again, I’d configure the hardware in a way that makes the game comfortable to play and doesn’t require the user to physically push on components with exposed connections.
+
+I’d also want to have the console play multiple similar games with similar controls (Tron, Pong, Breakout, etc). Having more games would force me to do 2 things:
+
+1. Write better code with reusable systems that can apply to multiple games
+2. Optimize the memory usage of each game so I can flash them all to the ATmega328P at once
+
+Making those changes would let me learn about hardware design and make me adhere to core principles of embedded and general software engineering.
+
 ## AI usage
 
 The majority of AI coding use in this project was for debugging the game logic and getting snake to work (Claude was particularly used to write the wall facing detection and helped debug the logic of pausing the snake in that case). Claude also wrote the list of colors in the ST7735R driver and the Makefile.
