@@ -114,23 +114,9 @@ void drawVLine(uint8_t startY, uint8_t endY, uint8_t X, uint16_t color, uint8_t 
     CS_SETH;
 }
 
-void clearScreen() {
-    colAddrSet(0, 128);
-    rowAddrSet(0, 160);
-    CS_SETL;
-    ST7735R_DC_SET_COM;
-    SPI_MasterTransmit(0x2C); // RAMWR
-    for(int i = 0; i < 128; i++) {
-        for(int j = 0; j < 160; j++) {
-            sendPixelColor(BLACK);
-        }
-    }
-    CS_SETH;
-}
-
 void fillScreen(uint16_t color) {
-    colAddrSet(0, 128);
-    rowAddrSet(0, 160);
+    colAddrSet(0, 127);
+    rowAddrSet(0, 159);
     CS_SETL;
     ST7735R_DC_SET_COM;
     SPI_MasterTransmit(0x2C); // RAMWR
@@ -140,6 +126,10 @@ void fillScreen(uint16_t color) {
         }
     }
     CS_SETH;
+}
+
+void clearScreen() {
+    fillScreen(BLACK);
 }
 
 void ST7735R_init(void) {

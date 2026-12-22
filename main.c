@@ -53,19 +53,19 @@ void generate_apple(Pos* apple_pos, Pos* cur, Snake* S) {
     apple_pos->y = apple_y;
 }
 
-void init_game(Snake* snake, Pos* cur, Pos* apple_pos, int* prev_input, int* wall_facing_count) {
+void init_game(Snake* snake, Pos* cur, Pos* apple_pos, int* prev_input, int intput_dir, int* wall_facing_count) {
+    clearScreen();
     snake->len = 1;
     snake->body[0].x = 45/2;
     snake->body[0].y = 32/2;
     cur->x = 45/2;
     cur->y = 32/2 + 1;
     generate_apple(apple_pos, cur, snake);
-    *prev_input = UP;
+    *prev_input = intput_dir;
     *wall_facing_count = 0;
 }
 
 int main(void) {
-    srand((unsigned int)time(NULL));
     ST7735R_init();
     joystick_init();
     clearScreen();
@@ -75,11 +75,22 @@ int main(void) {
     Snake snake;
     Snake* S = &snake;
     init:
-    init_game(S, &cur, &apple_pos, &prev_input, &wall_facing_count);
+    // draw pattern before start
+    for(int x = 0; x < 32; x+=2)
+        for(int y = 1; y < 40; y+=2) {
+            drawPixel(x, y, GREEN, 4);
+        } 
+    uint16_t seed = 0;
+    int input = get_dir_input();
+    while (input == NONE) {
+        seed++;
+        input = get_dir_input();
+    }
+    srand(seed);
+    init_game(S, &cur, &apple_pos, &prev_input, input, &wall_facing_count);
                 
     while(1) {
         int is_facing_wall = 0;
-        int input = NONE;
         do {
             input = get_dir_input();
             if(input == NONE) input = prev_input;
