@@ -97,7 +97,7 @@ To change the game speed, edit `FPS` in `main.c`.
 
 ## AI usage
 
-The majority of AI coding use in this project was for debugging the game logic and getting snake to work (Claude was particularly used to write the wall facing detection and helped debug the logic of pausing the snake in that case). Claude also wrote the list of colors in the ST7735R driver.
+The majority of AI coding use in this project was for debugging the game logic and getting snake to work (Claude was particularly used to write the wall facing detection and helped debug the logic of pausing the snake in that case). Claude also wrote the list of colors in the ST7735R driver and the Makefile.
 
 The majority of overall AI use in this project was to help me find information in the datasheets (Ex. I need to read input from an analog joystick, which part of the ATmega328p datasheet explains how to do that).
 
