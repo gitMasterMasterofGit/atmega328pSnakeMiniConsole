@@ -76,7 +76,9 @@ The Makefile's include paths for Arduino and Adafruit libraries aren't used by t
 
 **Random apples.** The Uno has no clock to seed the random number generator with. Instead, the start screen counts until you push the joystick and uses that count as the seed, so your timing decides where the apples appear.
 
-**Memory.** The ATmega328P has only 2 KB of SRAM. Each segment is stored as two bytes, so the longest snake, 150 segments, takes 300 bytes of it. To change the winning length, edit `MAX_LEN` in `snake.h`. The compiled program is about 3.6 KB of the chip's 32 KB of flash.
+**Score screen.** The start screen also shows the score from the last game, which is the snake's length minus one. It's blue if it beats the best score since the board was last powered on or reset, and white otherwise. Each digit is a 3x5 sprite packed into the bits of one 16-bit number. `drawDigit` checks each bit and draws it as a 12x12 pixel block, so a digit is 36x60 pixels. The display is mounted upside down, so the bits are read in reverse order to make the digits appear upright.
+
+**Memory.** The ATmega328P has only 2 KB of SRAM. Each segment is stored as two bytes, so the longest snake, 150 segments, takes 300 bytes of it. To change the winning length, edit `MAX_LEN` in `snake.h`. The compiled program is about 4 KB of the chip's 32 KB of flash.
 
 ## Code layout
 
@@ -93,7 +95,7 @@ To change the game speed, edit `FPS` in `main.c`.
 ## Known limitations
 
 - If you're already holding the joystick when the start screen appears, the game starts at once with the same seed every time, so the apples follow the same sequence.
-- There is no score display.
+- The best score isn't saved, so it's lost when the board is reset or loses power.
 - The hardware setup is awful. I did not put the components together with the playability of Snake in mind. Also I think the breadboard is just cheap so the components don't connect that well. I usually need to physically push down on the screen to prevent the header pins from disconnecting from the breadboard. The joystick is also hanging off the breadboard so it leans and can disconnect if I push too hard on it.
 
 ## What I'd do differently
@@ -109,7 +111,7 @@ Making those changes would let me learn about hardware design and make me adhere
 
 ## AI usage
 
-The majority of AI coding use in this project was for debugging the game logic and getting Snake to work (Claude was particularly used to write the wall facing detection and helped debug the logic of pausing the snake in that case). Claude also wrote the list of colors in the ST7735R driver and the Makefile.
+The majority of AI coding use in this project was for debugging the game logic and getting Snake to work (Claude was particularly used to write the wall facing detection and helped debug the logic of pausing the snake in that case). Claude also wrote the list of colors in the ST7735R driver and the Makefile, and made the score screen.
 
 The majority of overall AI use in this project was to help me find information in the datasheets (Ex. I need to read input from an analog joystick, which part of the ATmega328p datasheet explains how to do that).
 
