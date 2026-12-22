@@ -1,5 +1,6 @@
 #include <avr/io.h>
 #include <util/delay.h>
+#include <stdlib.h>
 #include "ST7735R_driver.h"
 #include "joystick_input.h"
 #include "snake.h"
