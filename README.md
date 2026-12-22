@@ -94,3 +94,13 @@ To change the game speed, edit `FPS` in `main.c`.
 
 - If you're already holding the joystick when the start screen appears, the game starts at once with the same seed every time, so the apples follow the same sequence.
 - There is no score display.
+
+## AI usage
+
+The majority of AI coding use in this project was for debugging the game logic and getting snake to work (Claude was particularly used to write the wall facing detection and helped debug the logic of pausing the snake in that case). Claude also wrote the list of colors in the ST7735R driver.
+
+The majority of overall AI use in this project was to help me find information in the datasheets (Ex. I need to read input from an analog joystick, which part of the ATmega328p datasheet explains how to do that).
+
+Claude also helped significantly with getting the screen to initialize. The ST7735R datasheet didn’t do a very good job explaining how to actually get the screen to start up, so I used Claude to help search through the datasheet and the Adafruit C++ drivers until I had the minimum necessary start up sequence, which is the current `ST7735R_init` function.
+
+Claude also helped put together this README.
