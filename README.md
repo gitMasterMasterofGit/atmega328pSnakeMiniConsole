@@ -4,7 +4,7 @@ A tiny game console that plays Snake, built on an Arduino Uno R3 with a color TF
 
 I built this to learn the basics of embedded C, so it uses no Arduino libraries. The display driver, joystick input, and game logic are all written in C against the ATmega328P's registers.
 
-<img src="docs/console.jpg" width="450" alt="The console on a wooden table: an Arduino Uno wired to a breadboard with a joystick and a small TFT display showing the green start screen">
+<img src="docs/console.jpg" width="450" alt="The console on a wooden table: an Arduino Uno wired to a breadboard with a joystick and a small TFT display showing a score of 000 on the green start screen">
 
 ## Hardware
 
@@ -64,7 +64,7 @@ The Makefile's include paths for Arduino and Adafruit libraries aren't used by t
 - Eat the red apples to grow by one segment each.
 - Hitting a wall or yourself turns the screen red, then takes you back to the start screen.
 - At a wall, the snake pauses for about a tenth of a second, which gives you a last chance to turn.
-- Reaching 150 segments wins. The screen flashes blue and the game stops until you reset the board.
+- Reaching 150 segments wins. The screen flashes blue, then takes you back to the start screen.
 
 ## How it works
 
